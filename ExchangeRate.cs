@@ -3,8 +3,8 @@
     public sealed class ExchangeRate
     {
         public double rate { get; }     // kurs_sredni
-        public double mult { get; }     // przelicznik (int w XML, tu double dla zgodności UML)
-        public string id { get; }       // kod_waluty (ISO 4217)
+        public double mult { get; }     // przelicznik
+        public string id { get; }       // kod_waluty
         public string name { get; }     // nazwa_waluty
 
         // pomocnicze: PLN za 1 jednostkę tej waluty

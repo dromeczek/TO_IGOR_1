@@ -16,7 +16,7 @@
             return !(double.IsNaN(rate) || double.IsInfinity(rate) || rate <= 0);
         }
 
-        // nowa metoda do komunikatów
+     
         public bool TryConvertVerbose(string from, string to, double amount, out double result, out string message)
         {
             result = 0;

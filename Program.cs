@@ -6,7 +6,7 @@ namespace TO_IGOR
     {
         static void Main()
         {
-            // ISO-8859-2 (Latin-2) dla polskich znaków
+            // ISO-8859-2 
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
             // 1) Repo -> bajty
@@ -22,23 +22,19 @@ namespace TO_IGOR
             var table = doc.getTable();
 
             // 4) App + UI (łańcuch)
-            var app = new ExchangeApp(table);
 
-            var menu = new Menu(app);
-            var show = new DisplayTable(app);
-            var exchange = new ExchangeCurrency(app);
-            var exit = new Exit();
-
-// ustaw kolejność obsługi poleceń
-            menu.setNext(show).setNext(exchange).setNext(exit);
+            var app  = new ExchangeApp(table);
+            var menu = new Menu(app);  // reszta łańcucha zrobi się w konstruktorach
 
             Console.WriteLine("Polecenia: menu | show | exchange <FROM> <TO> <AMOUNT> | exit");
             while (true)
             {
                 Console.Write("> ");
-                var cmd = Console.ReadLine() ?? "";
-                menu.handle(cmd);
+                menu.handle(Console.ReadLine() ?? "");
             }
+
+
+
         }
     }
 }

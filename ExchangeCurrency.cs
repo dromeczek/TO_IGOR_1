@@ -10,46 +10,41 @@ namespace TO_IGOR
         public ExchangeCurrency(ExchangeApp app)
         {
             _app = app;
+            this.setNext(new Exit()); // koniec łańcucha
         }
 
-        protected override bool checkCondition(string cond)
-        {
-            // obsługuje polecenie "exchange"
-            return cond.StartsWith("exchange", StringComparison.OrdinalIgnoreCase);
-        }
+        protected override bool checkCondition(string cond) =>
+            cond.StartsWith("exchange", StringComparison.OrdinalIgnoreCase);
 
         protected override void handleCondition(string param)
         {
-            // składnia: exchange <FROM> <TO> <AMOUNT>
             var m = Regex.Match(param,
                 @"^exchange\s+([A-Za-z]{3})\s+([A-Za-z]{3})\s+([0-9]+(?:[.,][0-9]+)?)\s*$",
                 RegexOptions.IgnoreCase);
 
             if (!m.Success)
             {
-                Console.WriteLine("Użycie: exchange <FROM> <TO> <AMOUNT>");
-                Console.WriteLine("np. exchange EUR PLN 100,50");
+                Console.WriteLine("Użycie: exchange <FROM> <TO> <AMOUNT> (np. exchange EUR PLN 100,50)");
                 return;
             }
 
             string from = m.Groups[1].Value.ToUpperInvariant();
             string to   = m.Groups[2].Value.ToUpperInvariant();
-            string rawAmount = m.Groups[3].Value.Replace(',', '.');
+            string raw  = m.Groups[3].Value.Replace(',', '.');
 
-            if (!double.TryParse(rawAmount, NumberStyles.Float, CultureInfo.InvariantCulture, out double amount))
+            if (!double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out double amount))
             {
                 Console.WriteLine("Niepoprawna kwota.");
                 return;
             }
 
-            // użycie logiki z ExchangeApp
-            if (!_app.TryConvertVerbose(from, to, amount, out var converted, out var message))
+            if (!_app.TryConvertVerbose(from, to, amount, out var converted, out var msg))
             {
-                Console.WriteLine(message);
+                Console.WriteLine(msg);
                 return;
             }
 
-            Console.WriteLine(message);
+            Console.WriteLine(msg);
             Console.WriteLine($"{amount:F2} {from} = {converted:F2} {to}");
         }
     }

@@ -30,7 +30,7 @@ namespace TO_IGOR
                 rates.Add(new ExchangeRate(mid, mult, code, name));
             }
 
-            // PLN nie występuje w tabeli — dopinamy
+            // PLN nie występuje w tabeli
             rates.Add(new ExchangeRate(1.0, 1, "PLN", "złoty polski"));
 
             return new ExchangeTable(id, ts, rates);
